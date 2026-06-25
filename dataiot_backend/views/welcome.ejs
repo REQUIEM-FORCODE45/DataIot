@@ -1,0 +1,43 @@
+<h1>hellow  wordl</h1>
+<%= message %>
+<div>
+    <ul id="response">
+
+    </ul>
+</div>
+
+<!-- axios  -->
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+<script>
+    async function get_data(){
+        console.log('GET data')
+        let render_data = ''
+        let url = `/command/getAllSensors`;
+        axios.get(url)
+        .then(function(response) {
+            // console.log(response)
+            let jsonData = response.data
+            console.log(jsonData)
+            if(jsonData.length != 0){
+                jsonData.forEach(element => {
+                    render_data += `
+                        <li>${element.id_sensor}</li>
+                    `
+                });
+            }
+
+            document.getElementById('response').innerHTML = render_data
+        })
+        .catch(function(error){
+            console.log(error)
+        })
+
+    } 
+
+  // ----------------------------------------------- exports - end-------------------------------------------------------//
+
+    window.onload = function() {
+        get_data();
+    }
+</script>

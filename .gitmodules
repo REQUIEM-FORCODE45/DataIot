@@ -1,0 +1,6 @@
+[submodule "dataiot_frontend"]
+	path = dataiot_frontend
+	url = https://github.com/REQUIEM-FORCODE45/DataIot_react.git
+[submodule "dataiot_backend"]
+	path = dataiot_backend
+	url = https://github.com/development-cidtca/sensotic-data.git
